@@ -35,6 +35,14 @@ const ERROR_STATUS_CODE_MAPPING = {
   DUPLICATE_RECORD: 409,
   APPLICATION_ERROR: 500,
   RATE_LIMIT_ERROR: 429,
+
+  // Creator Card business-rule codes. Codes not listed here default to HTTP 400
+  // (handled in the express error serializer), which already covers SL02/AC01/AC05
+  // and the additional field-level VLD_* checks.
+  NF01: 404,
+  NF02: 404,
+  AC03: 403,
+  AC04: 403,
 };
 
 module.exports = { ERROR_CODE, ERROR_STATUS_CODE_MAPPING };
